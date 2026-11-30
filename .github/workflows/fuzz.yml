@@ -1,6 +1,6 @@
 name: Fuzz
 
-# The short per-target fuzz runs the CI gate does not repeat on every push.
+# A daily fuzz of every target; the CI gate already fuzzes every target on every push.
 on:
   schedule:
     - cron: "48 2 * * *"
