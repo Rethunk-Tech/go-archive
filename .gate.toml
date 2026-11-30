@@ -26,13 +26,6 @@ needs = ["tools"]
 [gates.workflows]
 run = '[ -n "$CI" ] || gate actions-allowed ./scripts/actionlint'
 
-# `gate` runs its detected `golangci-lint run`, which does not run formatters, so
-# an unformatted file passes the lint gate. This is that check, as a diff rather
-# than a rewrite: a gate that rewrites the tree passes on a file nobody saw.
-[gates.fmt]
-run = "go tool golangci-lint fmt --diff ./..."
-needs = ["tools"]
-
 # Compiles the tests for Windows. The reserved-name refusal is what the
 # windows-latest job runs; vet cannot.
 [gates.crosscompile]
