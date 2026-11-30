@@ -445,11 +445,9 @@ func FuzzClean(f *testing.F) {
 // trims a leading dot or space, which Windows keeps, so acceptance is not
 // identity with Clean.
 func FuzzWindowsSegment(f *testing.F) {
-	for _, s := range []string{
-		"a.txt", "Mod", "run.sh", "com10.txt", "lpt10", "CONSOLE", "com1x", "null",
-		"lpt0", "COM0.txt", "CON", "con.txt", "NUL.tar.gz", "CONIN$", "a:b", `a\b`,
-		"foo.", "foo ", " 0", "", "a\tb", "a\x00b", "\x95", "ファイル.txt", "a b",
-	} {
+	f.Add("con.txt")
+	f.Add(" 0")
+	for s := range windowsSegmentCases {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, seg string) {
@@ -477,11 +475,11 @@ func FuzzWindowsSegment(f *testing.F) {
 // exported ending table: a hit is the longest match, a stream is a bare suffix,
 // and a miss leaves the name unchanged.
 func FuzzExtension(f *testing.F) {
-	for _, s := range []string{
-		"a.tar.lz4", "B.LZ4", "m.tar.gz", "M.TGZ", "notes.txt.gz", "x.tbz",
-		"pack.zip", "readme.txt", "", "file.ZIP", "a.TAR.GZ", "x.tgz.bak",
-	} {
-		f.Add(s)
+	f.Add("file.ZIP")
+	f.Add("a.TAR.GZ")
+	f.Add("x.tgz.bak")
+	for _, c := range extensionCases {
+		f.Add(c.name)
 	}
 	f.Fuzz(func(t *testing.T, name string) {
 		has := HasExtension(name)
@@ -517,12 +515,7 @@ func FuzzExtension(f *testing.F) {
 // FuzzIsMediaType checks that a parse failure is never accepted, that
 // parameters and case do not change the answer, and that octet-stream is not one.
 func FuzzIsMediaType(f *testing.F) {
-	for _, s := range []string{
-		"application/zip", "Application/Zip; charset=binary", "application/x-gtar",
-		"application/x-compressed-tar", "application/x-bzip1-compressed-tar",
-		"application/x-lz4", "application/x-rar", "application/octet-stream",
-		"text/plain", "", "not a type;;",
-	} {
+	for s := range mediaTypeCases {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, contentType string) {

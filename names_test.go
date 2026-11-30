@@ -5,32 +5,33 @@ import (
 	"testing"
 )
 
+var windowsSegmentCases = map[string]bool{
+	// Ordinary names.
+	"a.txt": true, "Mod": true, "run.sh": true, "com10.txt": true, "lpt10": true,
+	"CONSOLE": true, "com1x": true, "null": true, "auxiliary": true,
+	"‘quoted’": true, "ファイル.txt": true, "a b": true, "a-b_c": true,
+
+	// Device names, matched on the stem so an extension does not rescue them.
+	"lpt0": false, "COM0.txt": false, "com¹": false, "LPT³.log": false,
+	"CON": false, "con": false, "CON.txt": false, "nul": false, "NUL.tar.gz": false,
+	"aux": false, "prn": false, "com1": false, "COM9.txt": false, "lpt1": false,
+	"LPT9.dll": false, "CONIN$": false, "CONOUT$": false, "CON ": false,
+
+	// Characters Windows reads as separators or refuses outright.
+	"a:b": false, "a?b": false, "a*b": false, `a\b`: false, "a/b": false,
+	"a<b": false, "a>b": false, "a|b": false, `a"b`: false,
+
+	// Windows drops a trailing dot or space, so the stored name would differ.
+	"foo.": false, "foo ": false, ".": false, "..": false,
+
+	// Control characters, invalid UTF-8, and the empty segment.
+	"": false, "a\tb": false, "a\nb": false, "a\x00b": false, "a\x1fb": false,
+	"\x95": false,
+}
+
 func TestWindowsSegment(t *testing.T) {
 	t.Parallel()
-	cases := map[string]bool{
-		// Ordinary names.
-		"a.txt": true, "Mod": true, "run.sh": true, "com10.txt": true, "lpt10": true,
-		"CONSOLE": true, "com1x": true, "null": true, "auxiliary": true,
-		"‘quoted’": true, "ファイル.txt": true, "a b": true, "a-b_c": true,
-
-		// Device names, matched on the stem so an extension does not rescue them.
-		"lpt0": false, "COM0.txt": false, "com¹": false, "LPT³.log": false,
-		"CON": false, "con": false, "CON.txt": false, "nul": false, "NUL.tar.gz": false,
-		"aux": false, "prn": false, "com1": false, "COM9.txt": false, "lpt1": false,
-		"LPT9.dll": false, "CONIN$": false, "CONOUT$": false, "CON ": false,
-
-		// Characters Windows reads as separators or refuses outright.
-		"a:b": false, "a?b": false, "a*b": false, `a\b`: false, "a/b": false,
-		"a<b": false, "a>b": false, "a|b": false, `a"b`: false,
-
-		// Windows drops a trailing dot or space, so the stored name would differ.
-		"foo.": false, "foo ": false, ".": false, "..": false,
-
-		// Control characters, invalid UTF-8, and the empty segment.
-		"": false, "a\tb": false, "a\nb": false, "a\x00b": false, "a\x1fb": false,
-		"\x95": false,
-	}
-	for seg, want := range cases {
+	for seg, want := range windowsSegmentCases {
 		if got := WindowsSegment(seg); got != want {
 			t.Errorf("WindowsSegment(%q) = %t, want %t", seg, got, want)
 		}
@@ -124,23 +125,24 @@ func TestSingleNameKeepsTheWholeName(t *testing.T) {
 	}
 }
 
+var extensionCases = []struct {
+	name, stem  string
+	has, stream bool
+}{
+	{"a.tar.lz4", "a", true, false},
+	{"B.LZ4", "B", true, true},
+	{"m.tar.gz", "m", true, false},
+	{"M.TGZ", "M", true, false},
+	{"notes.txt.gz", "notes.txt", true, true},
+	{"x.tbz", "x", true, false},
+	{"pack.zip", "pack", true, false},
+	{"readme.txt", "readme.txt", false, false},
+	{"", "", false, false},
+}
+
 func TestExtensionTable(t *testing.T) {
 	t.Parallel()
-	cases := []struct {
-		name, stem  string
-		has, stream bool
-	}{
-		{"a.tar.lz4", "a", true, false},
-		{"B.LZ4", "B", true, true},
-		{"m.tar.gz", "m", true, false},
-		{"M.TGZ", "M", true, false},
-		{"notes.txt.gz", "notes.txt", true, true},
-		{"x.tbz", "x", true, false},
-		{"pack.zip", "pack", true, false},
-		{"readme.txt", "readme.txt", false, false},
-		{"", "", false, false},
-	}
-	for _, c := range cases {
+	for _, c := range extensionCases {
 		if got := HasExtension(c.name); got != c.has {
 			t.Errorf("HasExtension(%q) = %v", c.name, got)
 		}
