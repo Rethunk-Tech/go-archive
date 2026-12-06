@@ -6,9 +6,6 @@ user-facing message quotes. The module imports no consumer package.
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 `WindowsSegment` and case-collision comparisons run on Linux. Two things do
 not. `os.Root` refusing a reserved Windows name is the platform's, so only
 the `windows-latest` job reaches it. Windows reports mode `0666` for a
