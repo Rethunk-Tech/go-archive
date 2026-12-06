@@ -4,6 +4,7 @@ version: "2"
 linters:
   # canon go-golangci-lint-00002
   default: standard
+  disable: []
   enable:
     - asasalint
     - bidichk
@@ -99,6 +100,7 @@ linters:
       replace-local: true
     # canon go-golangci-lint-00009
     gocritic:
+      disabled-checks: []
       disabled-tags:
         - experimental
         - opinionated
@@ -129,6 +131,10 @@ linters:
 issues:
   max-issues-per-linter: 0
   max-same-issues: 0
+
+# canon go-golangci-lint-00002
+run:
+  tests: true
 
 # canon go-golangci-lint-00007
 formatters:
