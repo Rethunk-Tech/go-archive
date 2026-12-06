@@ -18,7 +18,7 @@ gate
 
 ## Exports
 
-The module has one consumer. A new export needs a call site in that consumer, not a use for it here.
+A new export needs a call site in a consumer, not a use for it here.
 Tests are in the same package and exercise unexported code directly, so they are not a reason to
 export anything.
 
