@@ -17,6 +17,9 @@ concurrency:
 
 jobs:
   gate:
+    permissions:
+      contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     # The same `gate` a contributor runs. A check that exists only in this file does not run locally.
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -27,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go
-        uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+        uses: Rethunk-Tech/gh-actions/setup-go@7d42993181191acb8ca96981a693e2eba5f6f6bc # main 7d42993 (canary)
         with:
           go-version-file: go.mod
           run-govulncheck: "true"
@@ -51,6 +54,9 @@ jobs:
         run: gate --timeout 15m
 
   test:
+    permissions:
+      contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     # Runs the tests. os.Root's reserved-name refusal is enforced on this platform.
     strategy:
       fail-fast: false
@@ -68,7 +74,7 @@ jobs:
       # Race-enabled on both platforms. The readers hold no shared state, and the race
       # detector is what keeps a decoder's goroutines from becoming shared state unnoticed.
       - name: Test
-        uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+        uses: Rethunk-Tech/gh-actions/setup-go@7d42993181191acb8ca96981a693e2eba5f6f6bc # main 7d42993 (canary)
         with:
           go-version-file: go.mod
           run-test-race: "true"

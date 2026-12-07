@@ -11,6 +11,9 @@ permissions:
 
 jobs:
   fuzz:
+    permissions:
+      contents: read
+      actions: write # setup-go deletes the cache entry it superseded
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -20,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Go
-        uses: Rethunk-Tech/gh-actions/setup-go@ed6afe0e127f69c7da2c8178521fa0d049176a00 # v1.36
+        uses: Rethunk-Tech/gh-actions/setup-go@7d42993181191acb8ca96981a693e2eba5f6f6bc # main 7d42993 (canary)
         with:
           go-version-file: go.mod
 
