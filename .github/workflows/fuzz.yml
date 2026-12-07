@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Go
-        uses: Rethunk-Tech/gh-actions/setup-go@7d42993181191acb8ca96981a693e2eba5f6f6bc # main 7d42993 (canary)
+        uses: Rethunk-Tech/gh-actions/setup-go@137cc7a9323938b98c8e4883ce1229263b20dcd2 # main 137cc7a (canary)
         with:
           go-version-file: go.mod
 
