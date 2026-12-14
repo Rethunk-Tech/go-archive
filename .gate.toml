@@ -1,3 +1,5 @@
+inert = ["**/*.md", "LICENSE"]
+
 # `gate` derives build and test from the module, and finds `golangci-lint`,
 # `govulncheck` and `actionlint` only on PATH. A runner has none of the three, so
 # detection there falls back to `go vet` and skips the other two without failing

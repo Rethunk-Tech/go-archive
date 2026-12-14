@@ -32,4 +32,4 @@ so the decoder implementations it relies on are part of its security surface.
 [`CHANGELOG.md`](CHANGELOG.md): Keep a Changelog, newest first. Add to Unreleased in the same commit
 as a behaviour change. Refactors, tests and docs do not.
 
-Tag `vX.Y.Z` to cut a release.
+`rgit release vX.Y.Z` cuts a release.
