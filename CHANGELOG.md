@@ -6,6 +6,10 @@ Notable changes to `go-archive`. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies updated (klauspost/compress v1.21.0, others); no API or behavior change.
+
 ## [0.3.2] - 2026-11-21
 
 ### Fixed
