@@ -5,8 +5,7 @@ inert = ["**/*.md", "LICENSE"]
 # detection there falls back to `go vet` and skips the other two without failing
 # the run: the verdict would be green while the lint, vulnerability and workflow
 # checks never executed. Each override below runs the module's own pinned binary
-# through `go tool`, or the checksummed download for actionlint, which is not a
-# module.
+# through `go tool`.
 # golangci-lint spends about a third of its CPU in GC at the default GOGC, and a cold gate is CPU-bound.
 # Builds the pinned lint and vuln binaries once, so the gates that need them
 # never race each other's cold `go tool` link.
@@ -23,10 +22,10 @@ needs = ["tools"]
 run = "GOGC=400 go tool govulncheck ./..."
 needs = ["tools"]
 
-# No-op in CI, like gitleaks: the pre-push hook already ran this gate on every pushed commit, and a runner's
-# download of the pinned binary fails the whole run whenever GitHub release downloads answer 504.
+# Builds the pinned actionlint once, then lints the workflows; the module pins it like the
+# other tools, so a runner downloads nothing from GitHub releases.
 [gates.workflows]
-run = '[ -n "$CI" ] || gate actions-allowed ./scripts/actionlint'
+run = 'gate actions-allowed "$(go tool -n actionlint)"'
 
 # Compiles the tests for Windows. The reserved-name refusal is what the
 # windows-latest job runs; vet cannot.
