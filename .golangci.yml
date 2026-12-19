@@ -57,24 +57,23 @@ linters:
     - usetesting
     - wastedassign
     - zerologlint
-  # canon go-golangci-lint-00014; the deviation is declared in canon.toml
+  # canon go-golangci-lint-00014
   exclusions:
     generated: lax
     # nwaples/rardecode, vendored to carry one patch; it keeps its own style.
     paths:
       - internal/rardecode
     rules:
-      # G304 and G703 name a path an attacker controls. Every finding here is a
-      # fixture this package's own test opened under t.TempDir() or testdata/,
-      # where the "tainted" value is the test's own argument, so the rule guards
-      # nothing. Production code keeps both rules.
-      - path: _test\.go$
-        linters:
-          - gosec
-        text: ^G(304|703)
+      # canon go-golangci-lint-00017
       - path: _test\.go
         linters:
           - gocognit
+          - gosec
+      # canon go-golangci-lint-00018
+      - path: ^[^/]+\.go$
+        linters:
+          - gosec
+        text: ^G703
   settings:
     # canon go-golangci-lint-00008
     govet:
@@ -98,6 +97,8 @@ linters:
     # canon go-golangci-lint-00011
     gomoddirectives:
       replace-local: true
+      replace-allow-list:
+        - github.com/wailsapp/wails/v3
     # canon go-golangci-lint-00009
     gocritic:
       disabled-checks: []
@@ -112,6 +113,8 @@ linters:
         - fmt.Fprint
         - fmt.Fprintf
         - fmt.Fprintln
+        - (*database/sql.Tx).Rollback
+        - (github.com/jackc/pgx/v5.Tx).Rollback
     # canon go-golangci-lint-00017
     gocognit:
       min-complexity: 30
@@ -127,23 +130,20 @@ linters:
       require-explanation: true
       require-specific: true
 
+# canon go-golangci-lint-00002
+run:
+  tests: true
+
 # canon go-golangci-lint-00003
 issues:
   max-issues-per-linter: 0
   max-same-issues: 0
-
-# canon go-golangci-lint-00002
-run:
-  tests: true
 
 # canon go-golangci-lint-00007
 formatters:
   enable:
     - gofumpt
     - goimports
-  exclusions:
-    paths:
-      - internal/rardecode
   settings:
     # canon go-golangci-lint-00012
     gofumpt:

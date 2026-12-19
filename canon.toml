@@ -1,5 +1,4 @@
 reconciled = "canon v0.1.0-poc"
 
 [deviations]
-"go-golangci-lint-00014 paths:internal/rardecode" = "test paths are the test's own fixtures; rardecode is vendored"
-'go-golangci-lint-00014 rules:_test\.go$:gosec' = "test paths are the test's own fixtures; rardecode is vendored"
+"go-golangci-lint-00014 paths:internal/rardecode" = "rardecode is vendored"
