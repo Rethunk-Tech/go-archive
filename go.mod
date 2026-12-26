@@ -11,7 +11,7 @@ tool (
 )
 
 require (
-	github.com/bodgit/sevenzip v1.6.5
+	github.com/bodgit/sevenzip v1.6.7
 	github.com/klauspost/compress v1.21.0
 	github.com/pierrec/lz4/v4 v4.2.0
 	github.com/ulikunitz/xz v0.5.18
@@ -79,7 +79,7 @@ require (
 	github.com/daixiang0/gci v0.14.0 // indirect
 	github.com/dave/dst v0.28.0 // indirect
 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
-	github.com/dlclark/regexp2/v2 v2.16.2 // indirect
+	github.com/dlclark/regexp2/v2 v2.17.0 // indirect
 	github.com/ettle/strcase v0.2.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/fatih/structtag v1.2.0 // indirect
