@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Go
-        uses: Rethunk-Tech/gh-actions/setup-go@87cc6c4b486ae89f253f44bc5fa028e21ceaaf35 # v1.38
+        uses: Rethunk-Tech/gh-actions/setup-go@f0d929d6021298eb90360c8630c208e854957def # v1.39
         with:
           go-version-file: go.mod
           run-govulncheck: "true"
@@ -78,7 +78,7 @@ jobs:
       # Race-enabled on both platforms. The readers hold no shared state, and the race
       # detector is what keeps a decoder's goroutines from becoming shared state unnoticed.
       - name: Test
-        uses: Rethunk-Tech/gh-actions/setup-go@87cc6c4b486ae89f253f44bc5fa028e21ceaaf35 # v1.38
+        uses: Rethunk-Tech/gh-actions/setup-go@f0d929d6021298eb90360c8630c208e854957def # v1.39
         with:
           go-version-file: go.mod
           run-test-race: "true"
