@@ -6,6 +6,10 @@ Notable changes to `go-archive`. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A 7z whose header the reader refuses reports `ErrMalformed` again; it was returned as an untyped error.
+
 ## [0.3.3] - 2026-12-15
 
 ### Changed

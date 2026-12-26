@@ -1,9 +1,11 @@
 package archive
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"sync"
+	"sync/atomic"
 
 	"github.com/bodgit/sevenzip"
 	"github.com/klauspost/compress/zstd"
@@ -24,13 +26,34 @@ func malformed(r any) error {
 	return &Error{Reason: fmt.Errorf("%w: %v", ErrMalformed, r)}
 }
 
-// openSevenZip is sevenzip.NewReader with a panic from a crafted header returned
-// as ErrMalformed. Reading a file from the result can panic too, so the caller
-// defers RecoverMalformed as well.
+// openSevenZip is sevenzip.NewReader with a panic from a crafted header, or a
+// header the reader refuses, returned as ErrMalformed. Its own errors are
+// unexported, so any failure the source did not cause is the archive's. Reading
+// a file from the result can panic too, so the caller defers RecoverMalformed
+// as well.
 func openSevenZip(r io.ReaderAt, size int64) (zr *sevenzip.Reader, err error) {
 	defer RecoverMalformed(&err)
 	registerSevenZipZstd()
-	return sevenzip.NewReader(r, size)
+	src := &faultReaderAt{r: r}
+	zr, err = sevenzip.NewReader(src, size)
+	if err != nil && !src.failed.Load() {
+		err = fmt.Errorf("%w: %w", ErrMalformed, err)
+	}
+	return zr, err
+}
+
+// faultReaderAt remembers whether its source ever failed to read.
+type faultReaderAt struct {
+	r      io.ReaderAt
+	failed atomic.Bool
+}
+
+func (f *faultReaderAt) ReadAt(p []byte, off int64) (int, error) {
+	n, err := f.r.ReadAt(p, off)
+	if err != nil && !errors.Is(err, io.EOF) {
+		f.failed.Store(true)
+	}
+	return n, err
 }
 
 // registerSevenZipZstd replaces the reader's own zstd coder, whose window is the
