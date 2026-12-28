@@ -4,7 +4,9 @@ name: CI
 # library, and a release is a git tag that consumers require by version.
 on:
   pull_request:
+    paths-ignore: ["**.md"]
   push:
+    paths-ignore: ["**.md"]
     branches: [main]
 
 permissions:
