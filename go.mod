@@ -11,7 +11,7 @@ tool (
 )
 
 require (
-	github.com/bodgit/sevenzip v1.6.7
+	github.com/bodgit/sevenzip v1.6.10
 	github.com/klauspost/compress v1.21.0
 	github.com/pierrec/lz4/v4 v4.2.0
 	github.com/ulikunitz/xz v0.5.18
@@ -231,5 +231,5 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	honnef.co/go/tools v0.8.2 // indirect
 	mvdan.cc/gofumpt v0.12.0 // indirect
-	mvdan.cc/unparam v0.0.0-20261229132213-79af313b9d3c // indirect
+	mvdan.cc/unparam v0.0.0-20261231181639-17297b22914e // indirect
 )
