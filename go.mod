@@ -11,7 +11,7 @@ tool (
 )
 
 require (
-	github.com/bodgit/sevenzip v1.6.10
+	github.com/bodgit/sevenzip v1.6.11
 	github.com/klauspost/compress v1.21.0
 	github.com/pierrec/lz4/v4 v4.2.0
 	github.com/ulikunitz/xz v0.5.18
@@ -79,7 +79,7 @@ require (
 	github.com/daixiang0/gci v0.14.0 // indirect
 	github.com/dave/dst v0.28.0 // indirect
 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
-	github.com/dlclark/regexp2/v2 v2.19.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.20.0 // indirect
 	github.com/ettle/strcase v0.2.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/fatih/structtag v1.2.0 // indirect
@@ -109,7 +109,7 @@ require (
 	github.com/golangci/misspell v0.8.0 // indirect
 	github.com/golangci/plugin-module-register v0.1.2 // indirect
 	github.com/golangci/revgrep v0.8.0 // indirect
-	github.com/golangci/rowserrcheck v0.0.0-20261201160644-0dcc322030bc // indirect
+	github.com/golangci/rowserrcheck v0.0.0-20270101151423-b290addb1700 // indirect
 	github.com/golangci/swaggoswag v0.0.0-20250504205917-77f2aca3143e // indirect
 	github.com/golangci/unconvert v0.0.0-20250410112200-a129a6e6413e // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
@@ -231,5 +231,5 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	honnef.co/go/tools v0.8.2 // indirect
 	mvdan.cc/gofumpt v0.12.0 // indirect
-	mvdan.cc/unparam v0.0.0-20261231181639-17297b22914e // indirect
+	mvdan.cc/unparam v0.0.0-20270101204919-38d7bdb70092 // indirect
 )
